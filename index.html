@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor's Needs</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <h2>Doctor's Needs 🏥</h2>
+
+  <div class="controls">
+    <input type="text" id="search" placeholder="Search products...">
+    
+    <select id="category">
+      <option value="all">All</option>
+      <option value="medicine">Medicine</option>
+      <option value="equipment">Equipment</option>
+    </select>
+
+    <select id="sort">
+      <option value="default">Sort</option>
+      <option value="price-asc">Price ↑</option>
+      <option value="price-desc">Price ↓</option>
+      <option value="name">Name A-Z</option>
+    </select>
+  </div>
+
+  <button onclick="toggleCart()">🛒 Cart (<span id="count">0</span>)</button>
+</header>
+
+<main id="products"></main>
+
+<!-- CART -->
+<div id="cart" class="cart">
+  <h3>🛒 Your Cart</h3>
+
+  <div id="cartItems" class="cart-items"></div>
+
+  <div class="cart-footer">
+    <h4>Total: ₹<span id="total">0</span></h4>
+    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    <button class="continue-btn" onclick="toggleCart()">⬅ Continue Shopping</button>
+  </div>
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="toggleCart()"></div>
+
+<!-- PRODUCT MODAL -->
+<div id="productModal" class="modal">
+  <div class="modal-content" id="modalContent"></div>
+</div>
+
+<script src="app.js"></script>
+<div id="toast"></div>
+</body>
+</html>
